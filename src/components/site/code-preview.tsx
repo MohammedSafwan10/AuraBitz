@@ -12,11 +12,13 @@ interface CodePreviewProps {
 }
 
 export function CodePreview({ children, code, immersive = false }: CodePreviewProps) {
+    const [ready, setReady] = useState(false);
     const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
     const [copied, setCopied] = useState(false);
     const resetCopyStateTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
+        setReady(true);
         return () => {
             if (resetCopyStateTimeoutRef.current) {
                 clearTimeout(resetCopyStateTimeoutRef.current);
@@ -58,8 +60,9 @@ export function CodePreview({ children, code, immersive = false }: CodePreviewPr
                     <button
                         onClick={() => setActiveTab("preview")}
                         aria-pressed={activeTab === "preview"}
+                        disabled={!ready}
                         className={cn(
-                            "flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all rounded-lg",
+                            "flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all rounded-lg disabled:cursor-wait disabled:opacity-60",
                             activeTab === "preview"
                                 ? "bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                                 : "text-white/40 hover:text-white/80 hover:bg-white/[0.03]"
@@ -71,8 +74,9 @@ export function CodePreview({ children, code, immersive = false }: CodePreviewPr
                     <button
                         onClick={() => setActiveTab("code")}
                         aria-pressed={activeTab === "code"}
+                        disabled={!ready}
                         className={cn(
-                            "flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all rounded-lg",
+                            "flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all rounded-lg disabled:cursor-wait disabled:opacity-60",
                             activeTab === "code"
                                 ? "bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                                 : "text-white/40 hover:text-white/80 hover:bg-white/[0.03]"
@@ -86,7 +90,7 @@ export function CodePreview({ children, code, immersive = false }: CodePreviewPr
                 <div className="flex items-center gap-2 pr-2">
                     <button
                         onClick={handleCopy}
-                        disabled={!code}
+                        disabled={!ready || !code}
                         className={cn(
                             "flex items-center gap-2 px-3 py-1.5 text-[12px] font-medium transition-all rounded-md border disabled:cursor-not-allowed disabled:opacity-50",
                             copied
