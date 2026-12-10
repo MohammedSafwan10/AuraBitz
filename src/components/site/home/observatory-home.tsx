@@ -128,11 +128,8 @@ export function ObservatoryHome() {
         >
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#25f5d0]">
-                AuraBitz UI · Open-Source Component Library
-              </p>
               <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white/95 sm:text-3xl">
-                WebGL shaders, kinetic typography &amp; Framer Motion blocks for React and Next.js.
+                WebGL, typography, and motion blocks
               </h2>
               <p className="mt-4 text-sm leading-6 text-white/60">
                 AuraBitz UI is an open-source frontend component architecture created by{" "}
@@ -143,36 +140,36 @@ export function ObservatoryHome() {
                 <a href="https://nexdark.com/" className="text-white/90 underline underline-offset-4 hover:text-[#25f5d0]">
                   NexDark Labs
                 </a>
-                . Copy and paste 28+ production-tested TypeScript, Tailwind CSS, Three.js, and Framer Motion components directly into your Next.js App Router projects — zero vendor lock-in.
+                . Copy TypeScript and Tailwind CSS source into React or Next.js projects.
               </p>
               <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
                 <a href="/docs" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
-                  Explore 28+ Components
+                  Explore components
                 </a>
                 <a href="/blocks" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
-                  View UI Blocks
+                  View blocks
                 </a>
                 <a href="/docs/installation" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
-                  Installation Guide
+                  Installation guide
                 </a>
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
               <article className="border border-white/[0.12] bg-black/60 p-5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">What is AuraBitz UI?</h3>
+                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">Component library</h3>
                 <p className="mt-2.5 text-xs leading-5 text-white/55">
                   A free, open-source React, Next.js, and Three.js UI library focused on tactile WebGL shaders, glass surfaces, kinetic text, and interactive hero blocks.
                 </p>
               </article>
               <article className="border border-white/[0.12] bg-black/60 p-5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">Commercial License</h3>
+                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">MIT license</h3>
                 <p className="mt-2.5 text-xs leading-5 text-white/55">
-                  Every component ships with clean TypeScript and Tailwind CSS source code you can use in personal, startup, and commercial client projects.
+                  Use the components in personal and commercial projects under the MIT license.
                 </p>
               </article>
               <article className="border border-white/[0.12] bg-black/60 p-5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">NexDark Ecosystem</h3>
+                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">NexDark projects</h3>
                 <p className="mt-2.5 text-xs leading-5 text-white/55">
                   Part of{" "}
                   <a href="https://nexdark.com/" className="text-white/80 underline underline-offset-2 hover:text-[#25f5d0]">NexDark Labs</a>
@@ -237,27 +234,19 @@ function IntroPanel() {
   return (
     <section className="relative flex min-h-[360px] flex-col border-b border-r border-white/[0.13] p-6 sm:p-9 xl:min-h-0 xl:p-[clamp(1.7rem,2.4vw,3.3rem)]">
       <CornerMarks />
-      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/46 sm:text-xs">
-        Interactive specimens / 2026
-      </p>
-      <h1 className="mt-7 max-w-[11ch] text-[clamp(2.8rem,3.4vw,4.1rem)] font-semibold leading-[0.94] tracking-[-0.072em] text-white/95">
-        A library of digital matter.
+      <h1 className="mt-7 max-w-[13ch] text-[clamp(2.8rem,3.4vw,4.1rem)] font-semibold leading-[0.94] tracking-[-0.072em] text-white/95">
+        React components for motion and WebGL.
       </h1>
       <p className="mt-7 max-w-[30rem] font-mono text-xs leading-6 text-white/50 sm:text-sm">
-        Production-ready React experiments<br className="hidden sm:block" /> with source included.
+        Each preview includes source code you can copy.
       </p>
       <a
         href="/docs"
         className="group mt-6 inline-flex w-fit items-center gap-5 font-mono text-sm text-[#25f5d0]"
       >
-        Browse all 28
+        Browse components
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-2" />
       </a>
-      <div className="mt-auto hidden items-center gap-3 pt-8 font-mono text-[10px] text-white/25 xl:flex">
-        <span className="h-px w-9 bg-white/20" />
-        SYSTEM ONLINE
-        <span className="h-1 w-1 rounded-full bg-[#25f5d0] shadow-[0_0_10px_#25f5d0]" />
-      </div>
     </section>
   );
 }
@@ -268,10 +257,9 @@ function PanelShell({
   children,
   active,
   onActivate,
-  number,
   label,
   className,
-}: PanelProps & { children: React.ReactNode; number: string; label: string; className?: string }) {
+}: PanelProps & { children: React.ReactNode; label: string; className?: string }) {
   return (
     <motion.section
       layout
@@ -286,7 +274,6 @@ function PanelShell({
       transition={{ layout: { type: "spring", stiffness: 130, damping: 25, mass: 0.8 } }}
     >
       <div className="absolute left-5 top-4 z-30 flex items-center gap-3 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-xs">
-        <span className={cn("text-white/40", active && "text-[#25f5d0]")}>{number}</span>
         <span>{label}</span>
       </div>
       <motion.span
@@ -302,7 +289,7 @@ function PanelShell({
 
 function GlassPanel({ active, onActivate }: PanelProps) {
   return (
-    <PanelShell active={active} onActivate={onActivate} number="01" label="GLASS CORE" className="xl:[grid-column:2] xl:[grid-row:1]">
+    <PanelShell active={active} onActivate={onActivate} label="GLASS CORE" className="xl:[grid-column:2] xl:[grid-row:1]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_55%_50%,rgba(37,245,208,0.07),transparent_42%)]" />
       <div className="absolute inset-x-0 top-[48%] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
       <SpectralPrism active={active} />
@@ -401,7 +388,7 @@ function SpectralPrism({ active }: { active: boolean }) {
 
 function PressurePanel({ active, onActivate }: PanelProps) {
   return (
-    <PanelShell active={active} onActivate={onActivate} number="02" label="TEXT PRESSURE" className="xl:[grid-column:3] xl:[grid-row:1]">
+    <PanelShell active={active} onActivate={onActivate} label="TEXT PRESSURE" className="xl:[grid-column:3] xl:[grid-row:1]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_52%,rgba(37,245,208,0.08),transparent_18%)]" />
       <PressureLines active={active} />
       <div className="absolute inset-0 z-10 flex items-center justify-center px-7 pt-5">
@@ -518,7 +505,7 @@ function KineticPanel({ active, onActivate }: PanelProps) {
   }, [dialTarget, tensionTarget, xTarget, yTarget]);
 
   return (
-    <PanelShell active={active} onActivate={onActivate} number="03" label="KINETIC BUTTON" className="xl:[grid-column:1] xl:[grid-row:2]">
+    <PanelShell active={active} onActivate={onActivate} label="KINETIC BUTTON" className="xl:[grid-column:1] xl:[grid-row:2]">
       <div className="absolute inset-0 flex items-center justify-center pt-8">
         <motion.button
           type="button"
@@ -566,7 +553,7 @@ function DialTicks({ rotate }: { rotate: MotionValue<number> }) {
 
 function ParticlePanel({ active, onActivate }: PanelProps) {
   return (
-    <PanelShell active={active} onActivate={onActivate} number="04" label="PARTICLE FIELD" className="xl:[grid-column:2] xl:[grid-row:2]">
+    <PanelShell active={active} onActivate={onActivate} label="PARTICLE FIELD" className="xl:[grid-column:2] xl:[grid-row:2]">
       <ParticleVortex active={active} />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,rgba(0,0,0,.05)_45%,rgba(0,0,0,.84)_100%)]" />
     </PanelShell>
@@ -737,7 +724,7 @@ function ParticleVortex({ active }: { active: boolean }) {
 
 function SourcePanel({ active, onActivate, onCopy, copied }: PanelProps & { onCopy: () => void; copied: boolean }) {
   return (
-    <PanelShell active={active} onActivate={onActivate} number="05" label="SOURCE" className="xl:[grid-column:3] xl:[grid-row:2]">
+    <PanelShell active={active} onActivate={onActivate} label="SOURCE" className="xl:[grid-column:3] xl:[grid-row:2]">
       <button
         type="button"
         onClick={onCopy}

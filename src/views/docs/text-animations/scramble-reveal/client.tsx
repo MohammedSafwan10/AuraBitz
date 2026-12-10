@@ -6,7 +6,7 @@ import { ScrambleReveal } from "@/components/ui/scramble-reveal";
 export default function ScrambleRevealPageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="02"
+
       title="Scramble Reveal"
       description="A cryptographic decode front converts unstable symbols into a precise final signal without render-loop overhead."
       code={sourceCode}

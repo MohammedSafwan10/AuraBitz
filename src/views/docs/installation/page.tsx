@@ -73,7 +73,6 @@ export default function InstallationPage() {
     return (
         <div className="max-w-3xl pb-20">
             <div className="relative mb-12">
-                <div className="absolute -top-20 -left-20 w-[400px] h-[400px] bg-white/[0.03] blur-[100px] rounded-full pointer-events-none" />
                 <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-6">
                         <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-white/60 border border-white/10 rounded-full bg-white/[0.02]">

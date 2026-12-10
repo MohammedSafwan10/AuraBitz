@@ -6,7 +6,7 @@ import { ShuffleText } from "@/components/ui/shuffle";
 export default function ShufflePageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="07"
+
       title="Shuffle"
       description="A controlled permutation machine where letter columns settle into one registered word before advancing."
       code={sourceCode}

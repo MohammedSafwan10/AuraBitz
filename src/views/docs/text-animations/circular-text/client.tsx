@@ -6,7 +6,7 @@ import { CircularText } from "@/components/ui/circular-text";
 export default function CircularTextPageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="05"
+
       title="Circular Text"
       description="A multi-orbit typographic instrument with alternating directions, optical depth, and a precise phase notch."
       code={sourceCode}

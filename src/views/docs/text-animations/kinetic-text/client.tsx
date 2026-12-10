@@ -6,7 +6,7 @@ import { KineticText } from "@/components/ui/kinetic-text";
 export default function KineticTextPageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="01"
+
       title="Kinetic Text"
       description="Independent letter bodies with distinct mass, spring tension, and a force origin controlled by the visitor."
       code={sourceCode}

@@ -7,7 +7,7 @@ export default function TextTypePageClient({ sourceCode }: { sourceCode: string 
   const ticks = [0, 6, 11, 19, 23, 31, 39, 42, 51, 63, 69, 76, 84, 88, 96];
   return (
     <TextSpecimenPage
-      index="06"
+
       title="Text Type"
       description="A typographic performance with temporal echoes, an insertion metronome, and a visible cadence signature."
       code={sourceCode}

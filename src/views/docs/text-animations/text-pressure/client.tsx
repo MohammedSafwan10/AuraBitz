@@ -6,7 +6,7 @@ import { TextPressure } from "@/components/ui/text-pressure";
 export default function TextPressurePageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="08"
+
       title="Text Pressure"
       description="A material stress study where nearby letterforms compress, gain weight, and pull toward the visitor's pressure point."
       code={sourceCode}

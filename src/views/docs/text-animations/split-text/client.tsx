@@ -6,7 +6,7 @@ import { SplitText } from "@/components/ui/split-text";
 export default function SplitTextPageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="03"
+
       title="Split Text"
       description="Monumental type separated into precision strata with alternating spring offsets and exposed cyan cut edges."
       code={sourceCode}

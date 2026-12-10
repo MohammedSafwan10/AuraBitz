@@ -1,7 +1,6 @@
 import { CodePreview } from "@/components/site/code-preview";
 
 interface TextSpecimenPageProps {
-  index: string;
   title: string;
   description: string;
   code: string;
@@ -10,7 +9,6 @@ interface TextSpecimenPageProps {
 }
 
 export function TextSpecimenPage({
-  index,
   title,
   description,
   code,
@@ -20,7 +18,6 @@ export function TextSpecimenPage({
   return (
     <div className="max-w-4xl space-y-14 pb-20">
       <header className="space-y-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/40">Text Animations / {index}</p>
         <h1 className="text-4xl font-semibold tracking-[-0.04em] text-white/90 md:text-5xl">{title}</h1>
         <p className="max-w-xl text-base leading-7 text-white/45">{description}</p>
       </header>

@@ -6,7 +6,6 @@ export default function FeatureShowcase03Page({ sourceCode }: { sourceCode: stri
     return (
         <div className="w-full flex-1 flex flex-col pt-4 pb-20 max-w-7xl">
             <div className="relative mb-8 max-w-3xl pl-2">
-                <div className="absolute -left-20 -top-20 h-[400px] w-[400px] rounded-full bg-amber-100/[0.06] blur-[100px] pointer-events-none" />
                 <div className="relative z-10">
                     <div className="mb-6 flex items-center gap-3">
                         <span className="rounded-full border border-amber-100/15 bg-amber-100/[0.03] px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.24em] text-amber-50/60 backdrop-blur-md shadow-[0_0_15px_rgba(251,191,36,0.08)]">

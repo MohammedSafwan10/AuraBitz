@@ -6,7 +6,7 @@ import { CurvedLoop } from "@/components/ui/curved-loop";
 export default function CurvedLoopPageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="09"
+
       title="Curved Loop"
       description="A continuous typographic ribbon travels through an asymmetric Bézier field, changing scale and apparent depth."
       code={sourceCode}

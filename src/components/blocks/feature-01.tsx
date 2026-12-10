@@ -105,7 +105,7 @@ function MotionSurface() {
                                     transition={{ delay: 0.1 + index * 0.08, type: "spring", stiffness: 180, damping: 18 }}
                                     className="rounded-2xl border border-white/[0.06] bg-black/60 px-3 py-3 text-center"
                                 >
-                                    <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/25">{item}</div>
+                                    <div className="text-[9px] font-mono uppercase tracking-wide text-white/25 sm:text-[10px] sm:tracking-[0.2em]">{item}</div>
                                     <div className="mt-2 text-sm text-white/80">{["0.82", "18", "High"][index]}</div>
                                 </motion.div>
                             ))}
@@ -228,7 +228,7 @@ function LightSurface() {
                             <div className="grid grid-cols-3 gap-2">
                                 {["Beam", "Edge", "Depth"].map((item) => (
                                     <div key={item} className="rounded-2xl border border-white/[0.06] bg-black/45 px-3 py-3 text-center">
-                                        <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/25">{item}</div>
+                                        <div className="text-[9px] font-mono uppercase tracking-wide text-white/25 sm:text-[10px] sm:tracking-[0.2em]">{item}</div>
                                         <div className="mt-2 text-sm text-white/80">Active</div>
                                     </div>
                                 ))}
@@ -278,7 +278,7 @@ export function Feature01() {
             <div className={cn("absolute inset-0 bg-gradient-to-br opacity-20 transition-opacity duration-700", activeChapter.accent)} />
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-            <div className="relative z-10 grid gap-10 px-5 py-6 sm:px-8 sm:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-10 lg:py-10">
+            <div className="relative z-10 grid grid-cols-1 gap-10 px-4 py-6 sm:px-8 sm:py-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:px-10 lg:py-10">
                 <div className="lg:sticky lg:top-24 lg:self-start">
                     <div className="mb-8 max-w-xl">
                         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">

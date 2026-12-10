@@ -6,7 +6,6 @@ export default function FootersPage({ sourceCode }: { sourceCode: string }) {
     return (
         <div className="w-full flex-1 flex flex-col pt-4 pb-20 max-w-7xl">
             <div className="relative mb-8 pl-2 max-w-3xl">
-                <div className="absolute -top-20 -left-20 w-[400px] h-[400px] bg-white/[0.03] blur-[100px] rounded-full pointer-events-none" />
                 <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-6">
                         <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 border border-white/10 rounded-full bg-white/[0.02] backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.05)]">

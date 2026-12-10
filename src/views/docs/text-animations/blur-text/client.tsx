@@ -6,7 +6,7 @@ import { BlurText } from "@/components/ui/blur-text";
 export default function BlurTextPageClient({ sourceCode }: { sourceCode: string }) {
   return (
     <TextSpecimenPage
-      index="04"
+
       title="Blur Text"
       description="Typography resolves through multiple optical depth planes instead of merely fading from blur to sharpness."
       code={sourceCode}
