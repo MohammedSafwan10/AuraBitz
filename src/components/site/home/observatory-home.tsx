@@ -88,7 +88,14 @@ export function ObservatoryHome() {
       <ObservatoryHeader />
 
       <main className="relative mx-auto min-h-[calc(100svh-72px)] max-w-[1920px] overflow-hidden border-x border-white/[0.08] bg-[#020303]">
-        <div className="relative px-5 pb-20 pt-5 sm:px-8 lg:px-14 lg:pb-[76px] lg:pt-6">
+        <div className="relative px-5 py-5 sm:px-8 lg:px-14 lg:py-6">
+          <ControlRail
+            activeCategory={activeCategory}
+            onCategoryChange={handleCategoryChange}
+            onCopy={handleCopy}
+            copied={copied}
+          />
+
           <motion.div
             className="observatory-grid mx-auto min-h-[760px] max-w-[1780px] border-l border-t border-white/[0.13] xl:grid xl:h-[calc(100svh-172px)] xl:min-h-[720px]"
             animate={
@@ -115,73 +122,22 @@ export function ObservatoryHome() {
           </motion.div>
         </div>
 
-        <ControlRail
-          activeCategory={activeCategory}
-          onCategoryChange={handleCategoryChange}
-          onCopy={handleCopy}
-          copied={copied}
-        />
-
-        <section
-          aria-label="About AuraBitz UI"
-          className="relative z-10 mx-auto max-w-[1780px] border-t border-white/[0.12] px-5 py-14 sm:px-8 lg:px-14"
-        >
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white/95 sm:text-3xl">
-                WebGL, typography, and motion blocks
-              </h2>
-              <p className="mt-4 text-sm leading-6 text-white/60">
-                AuraBitz UI is an open-source frontend component architecture created by{" "}
-                <a href="https://iamsafwan.me/" rel="me" className="text-white/90 underline underline-offset-4 hover:text-[#25f5d0]">
-                  Mohammed Safwan
-                </a>{" "}
-                at{" "}
-                <a href="https://nexdark.com/" className="text-white/90 underline underline-offset-4 hover:text-[#25f5d0]">
-                  NexDark Labs
-                </a>
-                . Copy TypeScript and Tailwind CSS source into React or Next.js projects.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
-                <a href="/docs" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
-                  Explore components
-                </a>
-                <a href="/blocks" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
-                  View blocks
-                </a>
-                <a href="/docs/installation" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
-                  Installation guide
-                </a>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
-              <article className="border border-white/[0.12] bg-black/60 p-5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">Component library</h3>
-                <p className="mt-2.5 text-xs leading-5 text-white/55">
-                  A free, open-source React, Next.js, and Three.js UI library focused on tactile WebGL shaders, glass surfaces, kinetic text, and interactive hero blocks.
-                </p>
-              </article>
-              <article className="border border-white/[0.12] bg-black/60 p-5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">MIT license</h3>
-                <p className="mt-2.5 text-xs leading-5 text-white/55">
-                  Use the components in personal and commercial projects under the MIT license.
-                </p>
-              </article>
-              <article className="border border-white/[0.12] bg-black/60 p-5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-white/90">NexDark projects</h3>
-                <p className="mt-2.5 text-xs leading-5 text-white/55">
-                  Part of{" "}
-                  <a href="https://nexdark.com/" className="text-white/80 underline underline-offset-2 hover:text-[#25f5d0]">NexDark Labs</a>
-                  {" "}alongside{" "}
-                  <a href="https://3d.nexdark.com/" className="text-white/80 underline underline-offset-2 hover:text-[#25f5d0]">NexDark 3D Studio</a>
-                  {" "}and{" "}
-                  <a href="https://ottero.nexdark.com/" className="text-white/80 underline underline-offset-2 hover:text-[#25f5d0]">Ottero Workspace</a>.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
+        <footer className="relative z-10 mx-auto flex max-w-[1780px] flex-col gap-4 border-t border-white/[0.12] px-5 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-14">
+          <p className="leading-6 text-white/65">
+            Open source under the MIT license. Built by{" "}
+            <a href="https://iamsafwan.me/" rel="me" className="text-white/90 underline underline-offset-4 hover:text-[#25f5d0]">
+              Mohammed Safwan
+            </a>{" "}
+            at{" "}
+            <a href="https://nexdark.com/" className="text-white/90 underline underline-offset-4 hover:text-[#25f5d0]">
+              NexDark Labs
+            </a>.
+          </p>
+          <nav aria-label="Resources" className="flex flex-wrap gap-x-5">
+            <a href="/blocks" className="inline-flex min-h-11 items-center text-white/80 hover:text-[#25f5d0]">UI blocks</a>
+            <a href="/docs/installation" className="inline-flex min-h-11 items-center text-white/80 hover:text-[#25f5d0]">Installation guide</a>
+          </nav>
+        </footer>
 
         <Noise />
       </main>
@@ -762,30 +718,32 @@ function ControlRail({
   copied: boolean;
 }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 z-40 flex h-[76px] border-t border-white/[0.13] bg-black/95 backdrop-blur-xl">
-      <div className="flex min-w-0 flex-1 overflow-x-auto no-scrollbar">
+    <div role="group" aria-label="Preview controls" className="mx-auto flex max-w-[1780px] items-stretch border border-b-0 border-white/[0.13] bg-black">
+      <div className="grid min-w-0 flex-1 grid-cols-5 sm:flex">
         {categories.map((category) => (
           <button
             key={category}
             type="button"
             onClick={() => onCategoryChange(category)}
+            aria-pressed={activeCategory === category}
             className={cn(
-              "relative min-w-[92px] border-r border-white/[0.13] px-7 font-mono text-[11px] tracking-[0.08em] transition-colors sm:min-w-[120px]",
+              "relative min-h-11 border-r border-white/[0.13] px-0.5 font-mono text-[10px] transition-colors focus-visible:z-10 sm:min-w-24 sm:px-4 sm:text-xs sm:tracking-wide",
               activeCategory === category ? "text-[#25f5d0]" : "text-white/40 hover:text-white/75"
             )}
           >
             {category}
-            {activeCategory === category && <motion.span layoutId="category-line" className="absolute inset-x-5 bottom-0 h-0.5 bg-[#25f5d0]" />}
+            {activeCategory === category && <motion.span layoutId="category-line" className="absolute inset-x-2 bottom-0 h-0.5 sm:inset-x-4 bg-[#25f5d0]" />}
           </button>
         ))}
       </div>
       <button
         type="button"
         onClick={onCopy}
-        className="group flex w-[210px] shrink-0 items-center justify-center gap-4 border-l border-white/[0.13] font-mono text-xs tracking-[0.1em] text-[#25f5d0] transition-colors hover:bg-[#25f5d0]/[0.04] sm:w-[290px]"
+        aria-label={copied ? "Source copied" : "Copy source"}
+        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 pl-px font-mono text-xs text-[#25f5d0] transition-colors hover:bg-[#25f5d0]/[0.04] sm:border-l sm:border-white/[0.13] sm:px-4"
       >
-        {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
-        <span className="hidden sm:inline">{copied ? "SOURCE COPIED" : "COPY SOURCE"}</span>
+        {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+        <span className="hidden sm:inline">{copied ? "Source copied" : "Copy source"}</span>
       </button>
     </div>
   );
