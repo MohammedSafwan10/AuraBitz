@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/feature-showcases/01/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Feature Showcase 01"} description={"A narrative feature block with editorial pacing, proof surfaces, and spring-driven transitions."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("feature-01.tsx")} />
+</CatalogLayout>

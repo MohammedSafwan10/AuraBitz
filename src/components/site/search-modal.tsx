@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
 import { Search, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { blocksNavigation, docsNavigation } from "@/config/catalog";
@@ -32,10 +31,9 @@ export function SearchModal({ isOpen, onOpenChange }: SearchModalProps) {
     const [query, setQuery] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(0);
     const inputRef = useRef<HTMLInputElement>(null);
-    const router = useRouter();
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
+
         setMounted(true);
     }, []);
 
@@ -62,7 +60,7 @@ export function SearchModal({ isOpen, onOpenChange }: SearchModalProps) {
         let focusTimeout: ReturnType<typeof setTimeout> | null = null;
 
         if (isOpen) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
+
             setQuery("");
             setSelectedIndex(0);
             focusTimeout = setTimeout(() => inputRef.current?.focus(), 0);
@@ -76,22 +74,22 @@ export function SearchModal({ isOpen, onOpenChange }: SearchModalProps) {
     }, [isOpen]);
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
+
         setSelectedIndex(0);
     }, [query]);
 
     const navigate = useCallback(
         (href: string) => {
-            router.push(href);
+            window.location.assign(href);
             onOpenChange(false);
         },
-        [onOpenChange, router]
+        [onOpenChange]
     );
 
     const handleInputKeyDown = (e: React.KeyboardEvent) => {
         if (e.key === "ArrowDown") {
             e.preventDefault();
-            setSelectedIndex((prev) => Math.min(prev + 1, filtered.length - 1));
+            setSelectedIndex((prev) => Math.max(0, Math.min(prev + 1, filtered.length - 1)));
         } else if (e.key === "ArrowUp") {
             e.preventDefault();
             setSelectedIndex((prev) => Math.max(prev - 1, 0));
@@ -138,7 +136,6 @@ export function SearchModal({ isOpen, onOpenChange }: SearchModalProps) {
                 {/* Results */}
                 <div
                     className="max-h-[300px] overflow-y-auto p-2"
-                    data-lenis-prevent
                 >
                     {filtered.length === 0 ? (
                         <div className="px-4 py-8 text-center text-white/30 text-sm">

@@ -1,10 +1,10 @@
 "use client";
-import dynamic from "next/dynamic";
+import { lazy, Suspense } from "react";
 import { WebGLLoader } from "@/components/ui/webgl-loader";
 
 import { motion } from "framer-motion";
 import { HolographicCard } from "@/components/ui/holographic-card";
-const WebGLLiquidAurora = dynamic(() => import("@/components/ui/webgl-liquid-aurora").then((mod) => mod.WebGLLiquidAurora), { ssr: false, loading: () => <WebGLLoader /> });
+const WebGLLiquidAurora = lazy(() => import("@/components/ui/webgl-liquid-aurora").then((module) => ({ default: module.WebGLLiquidAurora })));
 import { BlurText } from "@/components/ui/blur-text";
 import { GridSystem } from "@/components/ui/grid-system";
 import { CircleDollarSign, ArrowUpRight, LineChart, Wallet, CreditCard, Activity } from "lucide-react";
@@ -79,7 +79,9 @@ export function Bento02() {
                             {/* Inner WebGL Render placed gracefully inside */}
                             <div className="absolute inset-x-0 bottom-0 h-[60%] z-0 rounded-b-xl overflow-hidden opacity-80 group-hover:opacity-100 transition-opacity duration-1000">
                                 <div className="absolute inset-0 bg-gradient-to-t from-transparent via-black/40 to-[#0a0a0a] z-10" />
-                                <WebGLLiquidAurora />
+                                <Suspense fallback={<WebGLLoader />}>
+<WebGLLiquidAurora />
+</Suspense>
                             </div>
 
                             <div className="absolute inset-0 p-8 md:p-12 z-20 flex flex-col justify-between pointer-events-none">

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aurabitz.nexdark.com/sitemap.xml

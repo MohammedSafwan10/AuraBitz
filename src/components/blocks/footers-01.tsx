@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Instagram, Linkedin, Twitter } from "lucide-react";
 
@@ -58,13 +57,13 @@ export function Footers01() {
               </p>
             </div>
 
-            <Link
+            <a
               href="/docs"
               className="inline-flex h-12 items-center justify-between rounded-full border border-white/10 bg-white px-5 text-sm font-semibold text-black transition-colors hover:bg-neutral-200"
             >
               <span>Explore components</span>
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </motion.div>
 

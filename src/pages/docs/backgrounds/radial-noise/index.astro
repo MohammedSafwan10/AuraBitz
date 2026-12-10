@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/docs/backgrounds/radial-noise/page";
+import { getComponentSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Radial Noise"} description={"Preview Radial Noise in the AuraBitz backgrounds collection and copy the React and TypeScript source."} section="docs">
+  <Content client:load sourceCode={getComponentSource("radial-noise")} />
+</CatalogLayout>

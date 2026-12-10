@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { LucideGithub, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "./mobile-nav";
 
-const SearchModal = dynamic(() => import("./search-modal").then((mod) => mod.SearchModal));
+const SearchModal = lazy(() => import("./search-modal").then((module) => ({ default: module.SearchModal })));
 
 const navLinks = [
   { name: "Components", href: "/docs" },
@@ -18,11 +14,11 @@ const navLinks = [
 ];
 
 type HeaderProps = {
+  pathname: string;
   surface?: "default" | "home";
 };
 
-export function Header({ surface = "default" }: HeaderProps) {
-  const pathname = usePathname();
+export function Header({ pathname, surface = "default" }: HeaderProps) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const isHomeSurface = surface === "home";
 
@@ -50,12 +46,12 @@ export function Header({ surface = "default" }: HeaderProps) {
     >
       <div className="flex h-14 w-full items-center justify-between px-6 lg:px-8">
         <div className="flex items-center gap-6 lg:gap-8">
-          <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
+          <a href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
             <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-xl border border-white/12">
-              <Image src="/logo-512.png" alt="AuraBitz" width={32} height={32} className="object-cover" />
+              <img src="/favicon-32.png" alt="AuraBitz" width={32} height={32} className="object-cover" />
             </div>
             <span className="hidden text-base font-extrabold tracking-tighter text-white sm:inline">AuraBitz</span>
-          </Link>
+          </a>
 
           <nav className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
@@ -67,7 +63,7 @@ export function Header({ surface = "default" }: HeaderProps) {
                     : pathname === link.href || pathname?.startsWith(link.href + "/");
 
               return (
-                <Link
+                <a
                   key={link.href}
                   href={link.href}
                   className={cn(
@@ -78,14 +74,14 @@ export function Header({ surface = "default" }: HeaderProps) {
                   )}
                 >
                   {link.name}
-                </Link>
+                </a>
               );
             })}
           </nav>
         </div>
 
         <div className="flex items-center gap-3">
-          <MobileNav surface={surface} />
+          <MobileNav pathname={pathname} surface={surface} />
           <button
             onClick={() => setIsSearchOpen(true)}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-white/50 transition-all hover:border-white/15 hover:bg-white/[0.07] hover:text-white sm:h-auto sm:w-auto sm:gap-2 sm:px-3.5 sm:py-2"
@@ -95,7 +91,7 @@ export function Header({ surface = "default" }: HeaderProps) {
             <span className="hidden text-xs font-medium text-white/55 sm:inline">Search</span>
             <kbd className="ml-4 hidden rounded border border-white/10 px-1.5 py-0.5 text-[10px] font-mono text-white/20 sm:inline">⌘K</kbd>
           </button>
-          <Link
+          <a
             href="https://github.com/MohammedSafwan10/AuraBitz"
             target="_blank"
             rel="noopener noreferrer"
@@ -103,10 +99,14 @@ export function Header({ surface = "default" }: HeaderProps) {
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-white/45 transition-all hover:border-white/15 hover:bg-white/[0.07] hover:text-white"
           >
             <LucideGithub size={15} />
-          </Link>
+          </a>
         </div>
       </div>
-      {isSearchOpen && <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />}
+      {isSearchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal isOpen={isSearchOpen} onOpenChange={setIsSearchOpen} />
+        </Suspense>
+      )}
     </header>
   );
 }

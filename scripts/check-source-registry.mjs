@@ -4,7 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const catalogFile = path.join(root, "src", "config", "catalog.json");
 const sourceRegistryInputFile = path.join(root, "scripts", "generate-source-registry.mjs");
-const appDir = path.join(root, "src", "app");
+const pagesDir = path.join(root, "src", "pages");
 
 const errors = [];
 
@@ -15,10 +15,10 @@ function report(message) {
 function routePathFromHref(href) {
   const segments = href.split("/").filter(Boolean);
   if (segments.length === 0) {
-    return path.join(root, "src", "app", "page.tsx");
+    return path.join(root, "src", "pages", "index.astro");
   }
 
-  return path.join(root, "src", "app", ...segments, "page.tsx");
+  return path.join(root, "src", "pages", ...segments, "index.astro");
 }
 
 async function fileExists(filePath) {
@@ -84,12 +84,12 @@ for (const [area, items] of [["docs", docSourceItems], ["blocks", blockSourceIte
   }
 }
 
-const pageFiles = await collectFiles(appDir, (entryPath) => entryPath.endsWith(`${path.sep}page.tsx`));
+const pageFiles = await collectFiles(pagesDir, (entryPath) => entryPath.endsWith(`${path.sep}index.astro`));
 
 for (const pageFile of pageFiles) {
   const relativePageFile = path.relative(root, pageFile).replaceAll(path.sep, "/");
   const content = await fs.readFile(pageFile, "utf8");
-  const usesCodePreview = /<CodePreview\b/.test(content);
+  const usesCodePreview = /sourceCode=/.test(content);
   const componentMatches = [...content.matchAll(/getComponentSource\(\s*["']([^"']+)["']\s*\)/g)];
   const blockMatches = [...content.matchAll(/getBlockSource\(\s*["']([^"']+)["']\s*\)/g)];
 

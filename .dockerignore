@@ -1,5 +1,8 @@
 node_modules
+.astro
 .next
+dist
+.env*
 .git
 design
 docs

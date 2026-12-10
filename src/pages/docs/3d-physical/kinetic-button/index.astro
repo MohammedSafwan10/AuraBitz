@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/docs/3d-physical/kinetic-button/page";
+import { getComponentSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Kinetic Button"} description={"Preview Kinetic Button in the AuraBitz 3d & physical collection and copy the React and TypeScript source."} section="docs">
+  <Content client:load sourceCode={getComponentSource("kinetic-button")} />
+</CatalogLayout>

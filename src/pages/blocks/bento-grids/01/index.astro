@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/bento-grids/01/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Bento 01"} description={"Holographic Glass connected grid."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("bento-01.tsx")} />
+</CatalogLayout>

@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import type { MotionValue } from "framer-motion";
@@ -148,15 +146,15 @@ export function ObservatoryHome() {
                 . Copy and paste 28+ production-tested TypeScript, Tailwind CSS, Three.js, and Framer Motion components directly into your Next.js App Router projects — zero vendor lock-in.
               </p>
               <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
-                <Link href="/docs" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
+                <a href="/docs" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
                   Explore 28+ Components
-                </Link>
-                <Link href="/blocks" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
+                </a>
+                <a href="/blocks" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
                   View UI Blocks
-                </Link>
-                <Link href="/docs/installation" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
+                </a>
+                <a href="/docs/installation" className="border border-white/15 px-4 py-2 text-white/85 transition-colors hover:border-[#25f5d0] hover:text-[#25f5d0]">
                   Installation Guide
-                </Link>
+                </a>
               </div>
             </div>
 
@@ -198,27 +196,27 @@ function ObservatoryHeader() {
   return (
     <header className="relative z-50 h-[72px] border-b border-white/[0.12] bg-black">
       <div className="mx-auto flex h-full max-w-[1920px] items-center justify-between px-5 sm:px-8 lg:px-14">
-        <Link href="/" className="group flex items-center gap-4" aria-label="AuraBitz home">
+        <a href="/" className="group flex items-center gap-4" aria-label="AuraBitz home">
           <span className="relative block h-8 w-8 overflow-hidden">
-            <Image
-              src="/logo-512.png"
+            <img
+              src="/favicon-32.png"
               alt=""
-              fill
-              sizes="32px"
+              width={32}
+              height={32}
               className="object-cover grayscale brightness-[2.8] contrast-200 transition-opacity group-hover:opacity-70"
             />
           </span>
           <span className="h-7 w-px bg-white/20" />
           <span className="text-lg font-semibold tracking-[-0.04em] text-white/95 sm:text-xl">AuraBitz</span>
-        </Link>
+        </a>
 
         <nav className="hidden items-center font-mono text-xs text-white/72 md:flex">
-          <Link className="px-8 py-3 transition-colors hover:text-white" href="/docs">Components</Link>
+          <a className="px-8 py-3 transition-colors hover:text-white" href="/docs">Components</a>
           <span className="h-4 w-px bg-white/15" />
-          <Link className="px-8 py-3 transition-colors hover:text-white" href="/blocks">Blocks</Link>
+          <a className="px-8 py-3 transition-colors hover:text-white" href="/blocks">Blocks</a>
           <span className="h-4 w-px bg-white/15" />
-          <Link className="px-8 py-3 transition-colors hover:text-white" href="/docs/installation">Docs</Link>
-          <Link
+          <a className="px-8 py-3 transition-colors hover:text-white" href="/docs/installation">Docs</a>
+          <a
             href="https://github.com/MohammedSafwan10/AuraBitz"
             target="_blank"
             rel="noreferrer"
@@ -226,7 +224,7 @@ function ObservatoryHeader() {
             aria-label="AuraBitz on GitHub"
           >
             <Github className="h-4 w-4" />
-          </Link>
+          </a>
         </nav>
 
         <Crosshair className="h-5 w-5 text-white/65 md:hidden" />
@@ -248,13 +246,13 @@ function IntroPanel() {
       <p className="mt-7 max-w-[30rem] font-mono text-xs leading-6 text-white/50 sm:text-sm">
         Production-ready React experiments<br className="hidden sm:block" /> with source included.
       </p>
-      <Link
+      <a
         href="/docs"
         className="group mt-6 inline-flex w-fit items-center gap-5 font-mono text-sm text-[#25f5d0]"
       >
         Browse all 28
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-2" />
-      </Link>
+      </a>
       <div className="mt-auto hidden items-center gap-3 pt-8 font-mono text-[10px] text-white/25 xl:flex">
         <span className="h-px w-9 bg-white/20" />
         SYSTEM ONLINE
@@ -605,8 +603,10 @@ function ParticleVortex({ active }: { active: boolean }) {
     let elapsed = 0;
     let previousTime = performance.now();
     let animationFrame = 0;
-    let isVisible = true;
+    let isVisible = false;
     let isDocumentVisible = document.visibilityState === "visible";
+    let width = 0;
+    let height = 0;
     const particles = Array.from({ length: 1450 }, (_, index) => ({
       radius: 5 + Math.pow((index % 290) / 290, 0.72) * 260 + Math.random() * 14,
       angle: Math.floor(index / 290) * ((Math.PI * 2) / 5) + ((index % 290) / 290) * Math.PI * 4.7 + (Math.random() - 0.5) * 0.24,
@@ -616,23 +616,23 @@ function ParticleVortex({ active }: { active: boolean }) {
     }));
 
     const draw = (time = performance.now()) => {
-      const rect = canvas.getBoundingClientRect();
+      if (!width || !height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
-        canvas.width = Math.floor(rect.width * dpr);
-        canvas.height = Math.floor(rect.height * dpr);
+      if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
       }
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      context.clearRect(0, 0, rect.width, rect.height);
-      const cx = rect.width / 2;
-      const cy = rect.height / 2 + 10;
-      const scale = Math.min(rect.width / 570, rect.height / 390);
+      context.clearRect(0, 0, width, height);
+      const cx = width / 2;
+      const cy = height / 2 + 10;
+      const scale = Math.min(width / 570, height / 390);
       const delta = Math.min((time - previousTime) / 16.667, 2);
       previousTime = time;
       elapsed += reduceMotion ? 0 : delta * (activeRef.current ? 0.0105 : 0.0048);
       const pointer = pointerRef.current;
-      const pointerX = cx + pointer.x * rect.width;
-      const pointerY = cy + pointer.y * rect.height;
+      const pointerX = cx + pointer.x * width;
+      const pointerY = cy + pointer.y * height;
       const pointerRadius = 118 * scale;
 
       particles.forEach((particle) => {
@@ -696,7 +696,9 @@ function ParticleVortex({ active }: { active: boolean }) {
       }
     };
 
-    const resizeObserver = new ResizeObserver(() => {
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      ({ width, height } = entry.contentRect);
       if (reduceMotion || !animationFrame) draw();
     });
     resizeObserver.observe(canvas);
@@ -714,9 +716,6 @@ function ParticleVortex({ active }: { active: boolean }) {
       else stop();
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    draw();
-    start();
-
     return () => {
       stop();
       resizeObserver.disconnect();

@@ -1,0 +1,31 @@
+---
+import SiteLayout from "./SiteLayout.astro";
+import { Header } from "@/components/site/header";
+import { Sidebar } from "@/components/site/sidebar";
+import { BlocksSidebar } from "@/components/site/blocks-sidebar";
+
+interface Props {
+  title: string;
+  description: string;
+  section: "docs" | "blocks";
+}
+
+const { title, description, section } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "").replace(/(?:^\/index)?\.html$/, "") || "/";
+const isBlocks = section === "blocks";
+const isHero = /^\/blocks\/hero-sections\/\d+$/.test(pathname);
+const padding = isBlocks ? "px-5 py-10 md:px-10 md:py-12 lg:px-12 xl:px-16" : "p-4 md:p-12 lg:px-16";
+---
+
+<SiteLayout title={title} description={description}>
+  <div class="flex min-h-screen flex-col bg-black">
+    <a class="sr-only z-[60] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:bg-white focus:p-2 focus:text-black" href="#main">Skip to content</a>
+    <Header client:load pathname={pathname} />
+    <div class="flex w-full flex-1 items-start">
+      {isBlocks ? <BlocksSidebar pathname={pathname} /> : <Sidebar pathname={pathname} />}
+      <main id="main" class:list={["min-w-0 flex-1", !isHero && padding]}>
+        <slot />
+      </main>
+    </div>
+  </div>
+</SiteLayout>

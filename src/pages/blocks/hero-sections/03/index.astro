@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/hero-sections/03/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"03 Quantum Matrix"} description={"Preview 03 Quantum Matrix in the AuraBitz hero sections collection and copy the React and TypeScript source."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("hero-03.tsx")} />
+</CatalogLayout>

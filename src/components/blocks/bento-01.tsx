@@ -1,10 +1,10 @@
 "use client";
-import dynamic from "next/dynamic";
+import { lazy, Suspense } from "react";
 import { WebGLLoader } from "@/components/ui/webgl-loader";
 
 import { motion } from "framer-motion";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
-const WebGLGlassCore = dynamic(() => import("@/components/ui/webgl-glass-core").then((mod) => mod.WebGLGlassCore), { ssr: false, loading: () => <WebGLLoader /> });
+const WebGLGlassCore = lazy(() => import("@/components/ui/webgl-glass-core").then((module) => ({ default: module.WebGLGlassCore })));
 import { KineticButton } from "@/components/ui/kinetic-button";
 import { BlurText } from "@/components/ui/blur-text";
 import { ArrowUpRight, BarChart3, Fingerprint, Zap } from "lucide-react";
@@ -50,7 +50,9 @@ export function Bento01() {
                         <SpotlightCard spotlightColor="rgba(0, 229, 255, 0.15)" className="h-full w-full group">
                             {/* We drop a raw WebGL canvas into the card background */}
                             <div className="absolute inset-0 z-0 opacity-40 group-hover:opacity-100 transition-opacity duration-1000">
-                                <WebGLGlassCore />
+                                <Suspense fallback={<WebGLLoader />}>
+<WebGLGlassCore />
+</Suspense>
                             </div>
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-10" />
 

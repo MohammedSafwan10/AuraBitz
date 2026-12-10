@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/pricing-tables/02/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Pricing Table 02"} description={"A colder cyan conversion pricing system with glassier surfaces, sharper hierarchy, and a stronger product-led commercial feel."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("pricing-02.tsx")} />
+</CatalogLayout>

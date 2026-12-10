@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/docs/illumination/spotlight-card/page";
+import { getComponentSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Spotlight Card"} description={"Preview Spotlight Card in the AuraBitz illumination collection and copy the React and TypeScript source."} section="docs">
+  <Content client:load sourceCode={getComponentSource("spotlight-card")} />
+</CatalogLayout>

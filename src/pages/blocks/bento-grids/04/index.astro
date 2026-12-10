@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/bento-grids/04/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Bento 04"} description={"Cybersecurity Data Vault layout."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("bento-04.tsx")} />
+</CatalogLayout>

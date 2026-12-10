@@ -1,0 +1,55 @@
+---
+import "@/styles/global.css";
+import { JsonLd } from "@/components/site/json-ld";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = "AuraBitz UI by NexDark Labs offers open-source React components for WebGL backgrounds, kinetic typography and interactive landing pages.", noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | AuraBitz UI` : "AuraBitz UI | Open-Source React, Motion & WebGL Components";
+const pathname = Astro.url.pathname.replace(/\/$/, "").replace(/(?:^\/index)?\.html$/, "") || "/";
+const canonical = new URL(pathname, Astro.site);
+const socialImage = new URL("/og-image.jpg", Astro.site);
+const beacon = import.meta.env.PUBLIC_CLOUDFLARE_BEACON_TOKEN ?? import.meta.env.NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Mohammed Safwan" />
+    <meta name="google-site-verification" content="fFP3iUOk8Gb7r_huT0vdb9ki0jo-TFrjwO6UqlxzkPg" />
+    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large"} />
+    {!noindex && <link rel="canonical" href={canonical.href} />}
+    <meta property="og:site_name" content="AuraBitz UI by NexDark Labs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AuraBitz UI components by NexDark Labs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.href} />
+    <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {pathname === "/" && <JsonLd />}
+  </head>
+  <body class="antialiased bg-black text-white selection:bg-white/30">
+    <slot />
+    {import.meta.env.PROD && beacon && (
+      <script is:inline defer fetchpriority="low" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>
+    )}
+  </body>
+</html>

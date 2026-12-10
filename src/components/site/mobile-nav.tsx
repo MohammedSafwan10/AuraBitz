@@ -2,34 +2,26 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { blocksNavigation, docsNavigation } from "@/config/catalog";
 
 type MobileNavProps = {
+  pathname: string;
   surface?: "default" | "home";
 };
 
-export function MobileNav({ surface = "default" }: MobileNavProps) {
+export function MobileNav({ pathname, surface = "default" }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
-  const pathname = usePathname();
   const isHomeSurface = surface === "home";
   const topOffset = "top-[56px]";
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (typeof document === "undefined") {
@@ -139,10 +131,9 @@ export function MobileNav({ surface = "default" }: MobileNavProps) {
                   : "border-white/10 bg-[#050505]",
                 topOffset
               )}
-              data-lenis-prevent
             >
               <div className="mb-8 flex flex-col gap-2">
-                <Link
+                <a
                   href="/blocks"
                   onClick={() => setIsOpen(false)}
                   className={cn(
@@ -153,8 +144,8 @@ export function MobileNav({ surface = "default" }: MobileNavProps) {
                   )}
                 >
                   Blocks
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/docs"
                   onClick={() => setIsOpen(false)}
                   className={cn(
@@ -165,8 +156,8 @@ export function MobileNav({ surface = "default" }: MobileNavProps) {
                   )}
                 >
                   Components
-                </Link>
-                <Link
+                </a>
+                <a
                   href="/docs/installation"
                   onClick={() => setIsOpen(false)}
                   className={cn(
@@ -177,7 +168,7 @@ export function MobileNav({ surface = "default" }: MobileNavProps) {
                   )}
                 >
                   Documentation
-                </Link>
+                </a>
               </div>
 
               <div className="flex flex-col gap-6">
@@ -191,7 +182,7 @@ export function MobileNav({ surface = "default" }: MobileNavProps) {
                         const isActive = pathname === link.href;
 
                         return (
-                          <Link
+                          <a
                             key={link.href}
                             href={link.href}
                             onClick={() => setIsOpen(false)}
@@ -203,7 +194,7 @@ export function MobileNav({ surface = "default" }: MobileNavProps) {
                             )}
                           >
                             {link.name}
-                          </Link>
+                          </a>
                         );
                       })}
                     </div>

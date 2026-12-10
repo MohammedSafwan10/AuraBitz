@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/bento-grids/05/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Bento 05"} description={"The Infinite Canvas Spatial layout."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("bento-05.tsx")} />
+</CatalogLayout>

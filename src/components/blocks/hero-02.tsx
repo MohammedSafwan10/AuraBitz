@@ -1,15 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import Link from "next/link";
+import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { WebGLLoader } from "@/components/ui/webgl-loader";
 
-const WebGLGlassCore = dynamic(
-  () => import("@/components/ui/webgl-glass-core").then((module) => module.WebGLGlassCore),
-  { ssr: false, loading: () => <WebGLLoader /> },
-);
+const WebGLGlassCore = lazy(() => import("@/components/ui/webgl-glass-core").then((module) => ({ default: module.WebGLGlassCore })));
 
 const reveal = {
   initial: { opacity: 0, y: 18 },
@@ -19,20 +15,21 @@ const reveal = {
 export function Hero02() {
   return (
     <section className="relative min-h-[720px] w-full overflow-hidden border-y border-white/[0.06] bg-black sm:min-h-[780px] lg:min-h-[860px]">
-      <WebGLGlassCore className="absolute inset-0">
+      <Suspense fallback={<WebGLLoader />}>
+<WebGLGlassCore className="absolute inset-0">
         <div className="relative flex min-h-[720px] w-full flex-col sm:min-h-[780px] lg:min-h-[860px]">
           <header className="relative z-20 flex h-20 items-center border-b border-white/[0.08] px-5 sm:px-8 lg:px-12">
-            <Link href="/" className="flex items-center gap-3 text-white/90" aria-label="AuraBitz home">
+            <a href="/" className="flex items-center gap-3 text-white/90" aria-label="AuraBitz home">
               <span className="relative grid h-7 w-7 place-items-center border border-white/30">
                 <span className="h-2.5 w-2.5 rounded-full border border-white/70" />
               </span>
               <span className="text-sm font-semibold tracking-[-0.03em] sm:text-base">AuraBitz</span>
-            </Link>
+            </a>
 
             <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 text-xs text-white/55 md:flex">
-              <Link href="/docs" className="transition-colors hover:text-white">Components</Link>
-              <Link href="/blocks" className="transition-colors hover:text-white">Blocks</Link>
-              <Link href="/docs/installation" className="transition-colors hover:text-white">Docs</Link>
+              <a href="/docs" className="transition-colors hover:text-white">Components</a>
+              <a href="/blocks" className="transition-colors hover:text-white">Blocks</a>
+              <a href="/docs/installation" className="transition-colors hover:text-white">Docs</a>
             </nav>
 
             <div className="ml-auto flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">
@@ -73,22 +70,22 @@ export function Hero02() {
                 className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
               >
                 <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 420, damping: 28 }}>
-                  <Link
+                  <a
                     href="/blocks"
                     className="group flex h-14 min-w-48 items-center justify-between border border-white/45 bg-black/50 px-5 font-mono text-xs text-white/80 backdrop-blur-md transition-colors hover:border-white hover:text-white"
                   >
                     <span>Focus lens</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  </a>
                 </motion.div>
 
-                <Link
+                <a
                   href="/docs/installation"
                   className="group flex h-14 min-w-36 items-center justify-between border border-white/15 bg-black/35 px-5 font-mono text-xs text-white/45 backdrop-blur-md transition-colors hover:border-white/40 hover:text-white"
                 >
                   <span>Source</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                </a>
               </motion.div>
             </div>
           </div>
@@ -99,6 +96,7 @@ export function Hero02() {
           </div>
         </div>
       </WebGLGlassCore>
+</Suspense>
     </section>
   );
 }

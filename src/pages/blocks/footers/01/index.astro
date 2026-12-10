@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/footers/01/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Footers 01"} description={"Minimalist, high-end web footers."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("footers-01.tsx")} />
+</CatalogLayout>

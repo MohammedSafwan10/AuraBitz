@@ -1,0 +1,10 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { Header } from "@/components/site/header";
+import Content from "@/views/pricing/page";
+---
+
+<SiteLayout title={"Pricing"} description={"See what is included in the free, open-source AuraBitz React UI library."}>
+  <Header client:load pathname="/pricing" />
+  <Content />
+</SiteLayout>

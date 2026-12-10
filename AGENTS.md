@@ -1,12 +1,15 @@
 # AGENTS.md
 
 ## Build & Run
-- `npm run dev` — Start dev server (Next.js 16, React 19)
+- `npm run dev` — Start dev server (Astro 7, React 19)
 - `npm run build` — Production build
-- `npm run lint` — ESLint (next/core-web-vitals + next/typescript)
+- `npm run lint` — ESLint
+
+- `npm run check` — Astro and TypeScript checks
+- `npm run check:registry` — validate catalog routes and source mappings
 
 ## Architecture
-- **Next.js App Router** site — A premium, high-end React library suite focused on physical interactions, cryptography, and illumination (`AuraBitz`).
+- **Astro static** site — A premium, high-end React library suite focused on physical interactions, cryptography, and illumination (`AuraBitz`).
 - **`/docs`** — The pure atomic components. These are small UI elements (Text effects, buttons, spot cards).
 - **`/blocks`** — Full Landing Page Blocks (Hero Sections, Pricing Tables). These compose atomic components together into high-converting layouts.
 - **`src/components/ui/`** — Where the raw source code of elements live. 
@@ -15,16 +18,16 @@
 
 ## Source Registry Maintenance
 - When adding a new UI component doc page:
-  1. Add the component path/key to `scripts/generate-source-registry.mjs`
+  1. Add the component path/key to `src/config/catalog.json`
   2. Run `node scripts/generate-source-registry.mjs`
   3. In the route, load source with `getComponentSource("component-name")`
-  4. Pass it to `<CodePreview code={sourceCode}>`
+  4. Pass only that source string to the hydrated React demo
 - When adding a new block page:
-  1. Add the block file/key to `scripts/generate-source-registry.mjs`
+  1. Add the block file/key to `src/config/catalog.json`
   2. Run `node scripts/generate-source-registry.mjs`
   3. In the route, load source with `getBlockSource("block-file.tsx")`
-  4. Pass it to `<CodePreview code={sourceCode}>`
-- If a page uses a client wrapper, compute `sourceCode` in the server `page.tsx` file and pass it down as a string prop.
+  4. Pass only that source string to the hydrated React demo
+- If a page uses a client wrapper, compute `sourceCode` in the Astro route frontmatter and pass it down as a string prop.
 - Why this exists:
   - production-safe: no dependency on runtime filesystem access
   - faster: no extra client fetch or API hop
@@ -40,11 +43,3 @@
 - TypeScript strict mode. Use `@/*` path alias for `src/` imports.
 - Styling: Tailwind CSS v4 (via PostCSS). You must use `cn()` from `@/lib/utils` for conditional classes gracefully merged via `tailwind-merge`.
 - Do not add random arbitrary dependencies without explicitly confirming. Stick strictly to Framer Motion and Lucide Icons.
-
-
-
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->

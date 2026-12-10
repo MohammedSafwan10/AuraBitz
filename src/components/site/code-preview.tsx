@@ -1,22 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { LucideCheck, LucideCopy, TerminalSquare, Eye } from "lucide-react";
-import dynamic from "next/dynamic";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
-
-const SyntaxHighlighter = dynamic(
-    () => import("react-syntax-highlighter").then((mod) => mod.Prism),
-    {
-        ssr: false,
-        loading: () => (
-            <div className="p-8 bg-[#0a0a0a] min-h-[200px] flex items-center justify-center">
-                <span className="text-white/20 font-mono text-xs animate-pulse">Loading...</span>
-            </div>
-        ),
-    }
-);
+const SyntaxHighlighter = lazy(() => import("./syntax-highlighter"));
 
 interface CodePreviewProps {
     children: React.ReactNode;
@@ -70,6 +57,7 @@ export function CodePreview({ children, code, immersive = false }: CodePreviewPr
                 <div className="flex gap-1 p-1">
                     <button
                         onClick={() => setActiveTab("preview")}
+                        aria-pressed={activeTab === "preview"}
                         className={cn(
                             "flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all rounded-lg",
                             activeTab === "preview"
@@ -82,6 +70,7 @@ export function CodePreview({ children, code, immersive = false }: CodePreviewPr
                     </button>
                     <button
                         onClick={() => setActiveTab("code")}
+                        aria-pressed={activeTab === "code"}
                         className={cn(
                             "flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all rounded-lg",
                             activeTab === "code"
@@ -148,29 +137,15 @@ export function CodePreview({ children, code, immersive = false }: CodePreviewPr
                     </div>
                 ) : (
                     <div
-                        data-lenis-prevent
                         className={cn(
                             "w-full overflow-auto bg-[#0a0a0a]",
                             immersive ? "h-[calc(100vh-102px)]" : "max-h-[600px]",
                         )}
                     >
                         {code ? (
-                            <SyntaxHighlighter
-                                language="tsx"
-                                style={vscDarkPlus}
-                                customStyle={{
-                                    margin: 0,
-                                    padding: "2rem",
-                                    background: "transparent",
-                                    fontSize: "0.875rem",
-                                    lineHeight: "1.6",
-                                }}
-                                codeTagProps={{
-                                    style: { fontFamily: "var(--font-mono)" }
-                                }}
-                            >
-                                {code}
-                            </SyntaxHighlighter>
+                            <Suspense fallback={<pre className="p-8 text-sm">{code}</pre>}>
+                                <SyntaxHighlighter code={code} />
+                            </Suspense>
                         ) : (
                             <div className="flex min-h-[220px] items-center justify-center p-8 text-center">
                                 <div>

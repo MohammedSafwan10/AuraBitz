@@ -1,15 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
 import { docsNavigation } from "@/config/catalog";
 
 export const sidebarData = docsNavigation;
 
-export function Sidebar() {
-    const pathname = usePathname();
+export function Sidebar({ pathname }: { pathname: string }) {
     const scrollRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -30,7 +27,7 @@ export function Sidebar() {
     }, []);
 
     return (
-        <aside ref={scrollRef} data-lenis-prevent className="w-64 flex-shrink-0 hidden md:block border-r border-white/10 bg-black sticky top-[45px] h-[calc(100vh-45px)] overflow-y-auto pt-8 pb-20">
+        <aside ref={scrollRef} className="w-64 flex-shrink-0 hidden md:block border-r border-white/10 bg-black sticky top-[45px] h-[calc(100vh-45px)] overflow-y-auto pt-8 pb-20">
             <div className="px-6 flex flex-col gap-8">
                 {sidebarData.map((category) => (
                     <div key={category.title}>
@@ -46,7 +43,7 @@ export function Sidebar() {
                                 const isActive = pathname === link.href;
                                 const isStartLink = category.title === "Get Started";
                                 return (
-                                    <Link
+                                    <a
                                         key={link.href}
                                         href={link.href}
                                         className={cn(
@@ -80,7 +77,7 @@ export function Sidebar() {
                                                 isActive ? "bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,.7)]" : "bg-white/10"
                                             )} />
                                         )}
-                                    </Link>
+                                    </a>
                                 );
                             })}
                         </nav>

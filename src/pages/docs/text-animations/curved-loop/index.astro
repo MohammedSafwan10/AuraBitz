@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/docs/text-animations/curved-loop/page";
+import { getComponentSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Curved Loop"} description={"Preview Curved Loop in the AuraBitz text animations collection and copy the React and TypeScript source."} section="docs">
+  <Content client:load sourceCode={getComponentSource("curved-loop")} />
+</CatalogLayout>

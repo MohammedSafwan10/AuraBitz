@@ -64,35 +64,6 @@ export function JsonLd() {
                 url: "https://aurabitz.nexdark.com/",
                 publisher: { "@id": "https://nexdark.com/#organization" },
             },
-            {
-                "@type": "FAQPage",
-                mainEntity: [
-                    {
-                        "@type": "Question",
-                        name: "What is AuraBitz UI?",
-                        acceptedAnswer: {
-                            "@type": "Answer",
-                            text: "AuraBitz UI (aurabitz.nexdark.com) is an open-source React, Next.js, Three.js, and Framer Motion component library created by Mohammed Safwan at NexDark Labs, providing copy-paste WebGL backgrounds, kinetic typography, and motion UI blocks.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        name: "Is AuraBitz UI free for commercial Next.js and React projects?",
-                        acceptedAnswer: {
-                            "@type": "Answer",
-                            text: "Yes. AuraBitz UI is free and open-source with full TypeScript and Tailwind CSS source code included for personal and commercial web applications.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        name: "Which frameworks and libraries work with AuraBitz components?",
-                        acceptedAnswer: {
-                            "@type": "Answer",
-                            text: "AuraBitz components are built for React, Next.js App Router, Tailwind CSS, Framer Motion, and Three.js / React Three Fiber.",
-                        },
-                    },
-                ],
-            },
         ],
     };
 

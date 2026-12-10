@@ -1,15 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import Link from "next/link";
+import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { WebGLLoader } from "@/components/ui/webgl-loader";
 
-const MeshDistortBG = dynamic(
-  () => import("@/components/ui/mesh-distort-bg").then((module) => module.MeshDistortBG),
-  { ssr: false, loading: () => <WebGLLoader /> },
-);
+const MeshDistortBG = lazy(() => import("@/components/ui/mesh-distort-bg").then((module) => ({ default: module.MeshDistortBG })));
 
 const reveal = {
   initial: { opacity: 0, y: 20, filter: "blur(12px)" },
@@ -19,20 +15,21 @@ const reveal = {
 export function Hero01() {
   return (
     <section className="relative min-h-[720px] w-full overflow-hidden border-y border-white/[0.06] bg-black sm:min-h-[780px] lg:min-h-[860px]">
-      <MeshDistortBG className="absolute inset-0">
+      <Suspense fallback={<WebGLLoader />}>
+<MeshDistortBG className="absolute inset-0">
         <div className="relative flex min-h-[720px] w-full flex-col sm:min-h-[780px] lg:min-h-[860px]">
           <header className="relative z-20 flex h-20 items-center border-b border-white/[0.08] px-5 sm:px-8 lg:px-12">
-            <Link href="/" className="flex items-center gap-3 text-white/90" aria-label="AuraBitz home">
+            <a href="/" className="flex items-center gap-3 text-white/90" aria-label="AuraBitz home">
               <span className="relative grid h-7 w-7 place-items-center border border-white/30">
                 <span className="h-2.5 w-2.5 border border-cyan-300/80" />
               </span>
               <span className="text-sm font-semibold tracking-[-0.03em] sm:text-base">AuraBitz</span>
-            </Link>
+            </a>
 
             <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 text-xs text-white/55 md:flex">
-              <Link href="/docs" className="transition-colors hover:text-white">Components</Link>
-              <Link href="/blocks" className="transition-colors hover:text-white">Blocks</Link>
-              <Link href="/docs/installation" className="transition-colors hover:text-white">Docs</Link>
+              <a href="/docs" className="transition-colors hover:text-white">Components</a>
+              <a href="/blocks" className="transition-colors hover:text-white">Blocks</a>
+              <a href="/docs/installation" className="transition-colors hover:text-white">Docs</a>
             </nav>
 
             <div className="ml-auto flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/35">
@@ -80,22 +77,22 @@ export function Hero01() {
                 className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
               >
                 <motion.div whileHover={{ scale: 1.025 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 420, damping: 28 }}>
-                  <Link
+                  <a
                     href="/blocks"
                     className="group flex h-14 min-w-52 items-center justify-between border border-cyan-300/60 bg-black/45 px-5 font-mono text-xs text-cyan-200 backdrop-blur-md transition-colors hover:border-cyan-200 hover:bg-cyan-300/[0.07]"
                   >
                     <span>Enter field</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  </a>
                 </motion.div>
 
-                <Link
+                <a
                   href="/docs/installation"
                   className="group flex h-14 items-center gap-6 border-b border-white/20 px-4 font-mono text-xs text-white/60 transition-colors hover:border-white/60 hover:text-white"
                 >
                   <span>Inspect source</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+                </a>
               </motion.div>
             </div>
           </div>
@@ -106,6 +103,7 @@ export function Hero01() {
           </div>
         </div>
       </MeshDistortBG>
+</Suspense>
     </section>
   );
 }

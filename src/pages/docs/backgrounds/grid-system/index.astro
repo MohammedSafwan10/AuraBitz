@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/docs/backgrounds/grid-system/page";
+import { getComponentSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Grid System"} description={"Preview Grid System in the AuraBitz backgrounds collection and copy the React and TypeScript source."} section="docs">
+  <Content client:load sourceCode={getComponentSource("grid-system")} />
+</CatalogLayout>

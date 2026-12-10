@@ -1,9 +1,9 @@
 "use client";
-import dynamic from "next/dynamic";
+import { lazy, Suspense } from "react";
 import { WebGLLoader } from "@/components/ui/webgl-loader";
 
 import { RadialNoise } from "@/components/ui/radial-noise";
-const MeshDistortBG = dynamic(() => import("@/components/ui/mesh-distort-bg").then((mod) => mod.MeshDistortBG), { ssr: false, loading: () => <WebGLLoader /> });
+const MeshDistortBG = lazy(() => import("@/components/ui/mesh-distort-bg").then((module) => ({ default: module.MeshDistortBG })));
 import { KineticButton } from "@/components/ui/kinetic-button";
 import { SplitText } from "@/components/ui/split-text";
 import { ArrowRight, Lock, Fingerprint, Shield, Cpu, Activity, Database } from "lucide-react";
@@ -35,7 +35,8 @@ export function Bento04() {
 
                     {/* Card 1: Heavy Mesh Distort (Spans 8 cols, 2 rows) */}
                     <div className="md:col-span-8 md:row-span-2 rounded-[2rem] overflow-hidden relative border border-[#ff0000]/20 group">
-                        <MeshDistortBG className="rounded-[2rem]">
+                        <Suspense fallback={<WebGLLoader />}>
+<MeshDistortBG className="rounded-[2rem]">
                             <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-between z-20">
                                 <div className="flex justify-between items-start">
                                     <div className="bg-[#ff0000]/10 border border-[#ff0000]/30 backdrop-blur-md px-4 py-2 rounded-[1rem] flex items-center gap-2">
@@ -61,6 +62,7 @@ export function Bento04() {
                                 </div>
                             </div>
                         </MeshDistortBG>
+</Suspense>
                     </div>
 
                     {/* Card 2: Top Right Stats (Spans 4 cols, 1 row) */}

@@ -1,15 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import Link from "next/link";
+import { lazy, Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { WebGLLoader } from "@/components/ui/webgl-loader";
 
-const WebGLLiquidAurora = dynamic(
-    () => import("@/components/ui/webgl-liquid-aurora").then((module) => module.WebGLLiquidAurora),
-    { ssr: false, loading: () => <WebGLLoader /> },
-);
+const WebGLLiquidAurora = lazy(() => import("@/components/ui/webgl-liquid-aurora").then((module) => ({ default: module.WebGLLiquidAurora })));
 
 const reveal = {
     hidden: { opacity: 0, y: 16 },
@@ -19,19 +15,20 @@ const reveal = {
 export function Hero04() {
     return (
         <section className="relative min-h-[720px] w-full overflow-hidden border-y border-white/[0.05] bg-black md:min-h-[780px] lg:min-h-[860px]">
-            <WebGLLiquidAurora className="absolute inset-0">
+            <Suspense fallback={<WebGLLoader />}>
+<WebGLLiquidAurora className="absolute inset-0">
                 <header className="pointer-events-auto flex h-16 w-full shrink-0 items-center justify-between border-b border-white/10 px-5 md:px-8">
-                    <Link href="/" className="flex items-center gap-3 text-sm font-semibold tracking-tight text-white/90">
+                    <a href="/" className="flex items-center gap-3 text-sm font-semibold tracking-tight text-white/90">
                         <span className="grid size-7 place-items-center border border-white/25">
                             <span className="size-1.5 bg-cyan-300" />
                         </span>
                         AuraBitz
-                    </Link>
+                    </a>
 
                     <nav aria-label="Demo navigation" className="hidden items-center gap-10 text-xs text-white/50 md:flex">
-                        <Link href="/docs" className="transition-colors hover:text-white">Components</Link>
-                        <Link href="/blocks" className="transition-colors hover:text-white">Blocks</Link>
-                        <Link href="/docs" className="transition-colors hover:text-white">Docs</Link>
+                        <a href="/docs" className="transition-colors hover:text-white">Components</a>
+                        <a href="/blocks" className="transition-colors hover:text-white">Blocks</a>
+                        <a href="/docs" className="transition-colors hover:text-white">Docs</a>
                     </nav>
 
                     <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.18em] text-white/55 md:text-[10px]">
@@ -78,21 +75,21 @@ export function Hero04() {
                             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                             className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:gap-5"
                         >
-                            <Link
+                            <a
                                 href="#fluid"
                                 className="group flex h-13 min-w-44 items-center justify-between gap-8 border-b border-white/45 px-2 font-mono text-xs text-white/85 transition-colors hover:border-cyan-300/80 hover:text-cyan-100"
                             >
                                 Enter fluid
                                 <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                            </Link>
+                            </a>
                             <span className="hidden h-8 w-px bg-white/15 sm:block" />
-                            <Link
+                            <a
                                 href="#source"
                                 className="group flex h-13 min-w-44 items-center justify-between gap-8 border-b border-white/25 px-2 font-mono text-xs text-white/55 transition-colors hover:border-white/70 hover:text-white"
                             >
                                 View source
                                 <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                            </Link>
+                            </a>
                         </motion.div>
                     </motion.div>
 
@@ -105,6 +102,7 @@ export function Hero04() {
                     </div>
                 </div>
             </WebGLLiquidAurora>
+</Suspense>
         </section>
     );
 }

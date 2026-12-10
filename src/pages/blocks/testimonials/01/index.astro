@@ -1,0 +1,9 @@
+---
+import CatalogLayout from "@/layouts/CatalogLayout.astro";
+import Content from "@/views/blocks/testimonials/01/page";
+import { getBlockSource } from "@/lib/source";
+---
+
+<CatalogLayout title={"Testimonials 01"} description={"Minimalist testimonial and social proof blocks."} section="blocks">
+  <Content client:load sourceCode={getBlockSource("testimonials-01.tsx")} />
+</CatalogLayout>
